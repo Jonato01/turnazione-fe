@@ -1,0 +1,38 @@
+.shift-cases-container {
+  padding: 20px;
+}
+
+.table-container {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.mat-mdc-table {
+  width: 100%;
+}
+
+.description {
+  color: rgba(0, 0, 0, 0.6);
+  font-style: italic;
+}
+
+.actions-cell {
+  width: 200px;
+  text-align: center;
+}
+
+.actions-cell button {
+  margin: 0 4px;
+}
+
+.mat-mdc-chip {
+  margin: 2px;
+}
+
+.mat-mdc-card {
+  margin: 16px 0;
+}
+
+.mat-mdc-card-header {
+  margin-bottom: 16px;
+}

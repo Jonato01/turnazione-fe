@@ -1,0 +1,71 @@
+.employees-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.form-card {
+  margin: 20px;
+}
+
+.table-card {
+  margin: 20px;
+  flex: 1;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: calc(50% - 8px);
+}
+
+.form-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.mat-mdc-table {
+  width: 100%;
+}
+
+.competences-cell,
+.shifts-cell {
+  max-width: 200px;
+}
+
+.competences-cell .mat-mdc-chip,
+.shifts-cell .mat-mdc-chip {
+  margin: 2px;
+  font-size: 0.75rem;
+}
+
+.actions-cell {
+  width: 100px;
+  text-align: center;
+}
+
+.actions-cell button {
+  margin: 0 4px;
+}
+
+.mat-mdc-chip {
+  margin: 2px;
+}

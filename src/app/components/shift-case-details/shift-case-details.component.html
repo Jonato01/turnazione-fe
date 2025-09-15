@@ -1,0 +1,261 @@
+<div class="details-container" *ngIf="shiftCase">
+  <mat-toolbar color="accent">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Dettagli Caso - {{ shiftCase.case_name }}</span>
+    <span class="spacer"></span>
+    <button mat-raised-button color="primary" (click)="manageEmployees()">
+      <mat-icon>people</mat-icon>
+      Gestisci Dipendenti
+    </button>
+    <button mat-raised-button color="accent" (click)="manageShifts()">
+      <mat-icon>schedule</mat-icon>
+      Gestisci Turni
+    </button>
+  </mat-toolbar>
+
+  <!-- Main Case Information -->
+  <mat-card class="info-card">
+    <mat-card-header>
+      <mat-card-title>{{ shiftCase.case_name }}</mat-card-title>
+      <mat-card-subtitle>{{ shiftCase.description }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Reparto:</strong> {{ shiftCase.scenario.department }}
+        </div>
+        <div class="info-item">
+          <strong>Periodo:</strong> {{ shiftCase.scenario.period }}
+        </div>
+        <div class="info-item">
+          <strong>Difficoltà:</strong>
+          <mat-chip [color]="getDifficultyColor(shiftCase.scenario.difficulty)" selected>
+            {{ shiftCase.scenario.difficulty }}
+          </mat-chip>
+        </div>
+        <div class="info-item" *ngIf="shiftCase.scenario.context">
+          <strong>Contesto:</strong> {{ shiftCase.scenario.context }}
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Statistics -->
+  <div class="stats-row">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon color="primary">people</mat-icon>
+          <div class="stat-info">
+            <div class="stat-number">{{ shiftCase.employees.length }}</div>
+            <div class="stat-label">Dipendenti</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon color="accent">schedule</mat-icon>
+          <div class="stat-info">
+            <div class="stat-number">{{ shiftCase.shifts.length }}</div>
+            <div class="stat-label">Turni</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Expandable Sections -->
+  <mat-accordion multi>
+
+    <!-- Employees Section -->
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Dipendenti ({{ shiftCase.employees.length }})
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <div class="employees-grid">
+        <mat-card *ngFor="let employee of shiftCase.employees" class="employee-card">
+          <mat-card-header>
+            <mat-card-title>{{ employee.name }} {{ employee.surname }}</mat-card-title>
+            <mat-card-subtitle>ID: {{ employee.employee_id }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="employee-info">
+              <mat-chip [color]="getRoleColor(employee.role)" selected>
+                {{ employee.role }}
+              </mat-chip>
+              <p><strong>Ore max:</strong> {{ employee.max_hours_week }}h/settimana</p>
+
+              <div class="competences-section">
+                <strong>Competenze:</strong>
+                <div class="chips-container">
+                  <mat-chip *ngFor="let comp of employee.competences" color="accent" selected>
+                    {{ comp }}
+                  </mat-chip>
+                </div>
+              </div>
+
+              <div class="preferences-section">
+                <strong>Turni preferiti:</strong>
+                <div class="chips-container">
+                  <mat-chip *ngFor="let shift of employee.preferred_shifts" color="warn" selected>
+                    {{ shift }}
+                  </mat-chip>
+                </div>
+              </div>
+
+              <div *ngIf="employee.notes" class="notes-section">
+                <strong>Note:</strong> {{ employee.notes }}
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-expansion-panel>
+
+    <!-- Shifts Section -->
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Turni ({{ shiftCase.shifts.length }})
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <div class="shifts-grid">
+        <mat-card *ngFor="let shift of shiftCase.shifts" class="shift-card">
+          <mat-card-header>
+            <mat-card-title>{{ shift.date }} - {{ shift.shift_type }}</mat-card-title>
+            <mat-card-subtitle *ngIf="shift.priority">
+              <mat-chip [color]="shift.priority === 'CRITICAL' ? 'warn' : 'accent'" selected>
+                {{ shift.priority }}
+              </mat-chip>
+            </mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="shift-requirements">
+              <p><strong>Requisiti personale:</strong></p>
+              <ul>
+                <li>Medici: {{ shift.min_medici }}</li>
+                <li>Infermieri: {{ shift.min_infermieri }}</li>
+                <li>OSS: {{ shift.min_oss }}</li>
+              </ul>
+
+              <div class="competences-required">
+                <strong>Competenze richieste:</strong>
+                <div class="chips-container">
+                  <mat-chip *ngFor="let comp of shift.required_competences" color="primary" selected>
+                    {{ comp }}
+                  </mat-chip>
+                </div>
+              </div>
+
+              <div *ngIf="shift.special_requirements && shift.special_requirements.length > 0" class="special-requirements">
+                <strong>Requisiti speciali:</strong>
+                <ul>
+                  <li *ngFor="let req of shift.special_requirements">{{ req }}</li>
+                </ul>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-expansion-panel>
+
+    <!-- Constraints Section -->
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Vincoli e Limitazioni
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <div class="constraints-grid">
+        <mat-card class="constraint-card">
+          <mat-card-header>
+            <mat-card-title>Vincoli Legali</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <mat-list>
+              <mat-list-item>
+                <span matListItemTitle>Ore max settimanali: {{ shiftCase.constraints.legal_constraints.max_hours_week }}h</span>
+              </mat-list-item>
+              <mat-list-item>
+                <span matListItemTitle>Riposo min tra turni: {{ shiftCase.constraints.legal_constraints.min_rest_between_shifts }}h</span>
+              </mat-list-item>
+              <mat-list-item>
+                <span matListItemTitle>Max turni consecutivi: {{ shiftCase.constraints.legal_constraints.max_consecutive_shifts }}</span>
+              </mat-list-item>
+              <mat-list-item>
+                <span matListItemTitle>Max notti consecutive: {{ shiftCase.constraints.legal_constraints.max_consecutive_nights }}</span>
+              </mat-list-item>
+            </mat-list>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="constraint-card" *ngIf="shiftCase.constraints.operational_constraints">
+          <mat-card-header>
+            <mat-card-title>Vincoli Operativi</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <mat-list>
+              <mat-list-item>
+                <span matListItemTitle>Copertura obbligatoria</span>
+                <mat-icon [color]="shiftCase.constraints.operational_constraints.coverage_mandatory ? 'accent' : 'warn'">
+                  {{ shiftCase.constraints.operational_constraints.coverage_mandatory ? 'check_circle' : 'cancel' }}
+                </mat-icon>
+              </mat-list-item>
+              <mat-list-item>
+                <span matListItemTitle>Matching competenze</span>
+                <mat-icon [color]="shiftCase.constraints.operational_constraints.competence_matching ? 'accent' : 'warn'">
+                  {{ shiftCase.constraints.operational_constraints.competence_matching ? 'check_circle' : 'cancel' }}
+                </mat-icon>
+              </mat-list-item>
+            </mat-list>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-expansion-panel>
+
+    <!-- Expected Outcome Section -->
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Risultato Atteso
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <mat-card>
+        <mat-card-content>
+          <div class="outcome-info">
+            <p><strong>Difficoltà:</strong> {{ shiftCase.expected_outcome.difficulty }}</p>
+            <p><strong>Punteggio atteso:</strong> {{ shiftCase.expected_outcome.expected_score }}</p>
+            <p><strong>Sfida principale:</strong> {{ shiftCase.expected_outcome.main_challenge }}</p>
+            <p><strong>Dovrebbe trovare soluzione:</strong>
+              <mat-icon [color]="shiftCase.expected_outcome.should_find_solution ? 'accent' : 'warn'">
+                {{ shiftCase.expected_outcome.should_find_solution ? 'check_circle' : 'cancel' }}
+              </mat-icon>
+            </p>
+
+            <div *ngIf="shiftCase.expected_outcome.potential_issues.length > 0" class="issues-section">
+              <strong>Problemi potenziali:</strong>
+              <mat-list>
+                <mat-list-item *ngFor="let issue of shiftCase.expected_outcome.potential_issues">
+                  <mat-icon matListItemIcon color="warn">warning</mat-icon>
+                  <span matListItemTitle>{{ issue }}</span>
+                </mat-list-item>
+              </mat-list>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </mat-expansion-panel>
+
+  </mat-accordion>
+</div>

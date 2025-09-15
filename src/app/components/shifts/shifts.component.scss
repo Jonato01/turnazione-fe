@@ -1,0 +1,89 @@
+.shifts-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.form-card {
+  margin: 20px;
+}
+
+.table-card {
+  margin: 20px;
+  flex: 1;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: calc(50% - 8px);
+}
+
+.third-width {
+  width: calc(33.333% - 11px);
+}
+
+.form-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.mat-mdc-table {
+  width: 100%;
+}
+
+.requirements-cell {
+  max-width: 200px;
+}
+
+.requirement-item {
+  display: flex;
+  align-items: center;
+  margin: 2px 0;
+}
+
+.requirement-label {
+  font-size: 0.8rem;
+  margin-right: 8px;
+  min-width: 70px;
+}
+
+.competences-cell {
+  max-width: 200px;
+}
+
+.competences-cell .mat-mdc-chip {
+  margin: 2px;
+  font-size: 0.75rem;
+}
+
+.actions-cell {
+  width: 100px;
+  text-align: center;
+}
+
+.actions-cell button {
+  margin: 0 4px;
+}
+
+.mat-mdc-chip {
+  margin: 2px;
+}
