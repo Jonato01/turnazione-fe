@@ -1,0 +1,127 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button routerLink="/dashboard">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <span>Calendario Turni</span>
+  <span class="spacer"></span>
+  <button mat-icon-button (click)="goToToday()" matTooltip="Vai a oggi">
+    <mat-icon>today</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="calendar-container">
+  <mat-card>
+    <mat-card-header>
+      <div class="calendar-header">
+        <button mat-icon-button (click)="previousMonth()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <h2>{{ currentMonth | titlecase }} {{ currentYear }}</h2>
+        <button mat-icon-button (click)="nextMonth()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="calendar-grid">
+        <!-- Week days header -->
+        <div class="week-header">
+          <div *ngFor="let day of weekDays" class="week-day">
+            {{ day }}
+          </div>
+        </div>
+
+        <!-- Calendar days -->
+        <div class="days-grid">
+          <div *ngFor="let day of calendarDays"
+               class="calendar-day"
+               [class.other-month]="!day.isCurrentMonth"
+               [class.today]="day.isToday">
+
+            <div class="day-number">{{ day.dayNumber }}</div>
+
+            <div class="shifts-container" *ngIf="day.shifts.length > 0">
+              <div *ngFor="let shift of day.shifts"
+                   class="shift-badge"
+                   [ngClass]="'shift-' + shift.shift_type">
+
+                <div class="shift-type-vertical">
+                  {{ shift.shift_type }}
+                </div>
+
+                <div class="shift-content">
+                  <div class="shift-time">{{ getShiftTime(shift.shift_type) }}</div>
+
+                  <div class="shift-staff">
+                    <!-- Medici -->
+                    <div class="staff-group" *ngIf="shift.employees.medici.length > 0">
+                      <mat-icon class="staff-icon">medical_services</mat-icon>
+                      <div class="staff-names">
+                        <span class="staff-name" *ngFor="let medico of shift.employees.medici; let last = last">
+                          {{ medico }}<span *ngIf="!last">, </span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Infermieri -->
+                    <div class="staff-group" *ngIf="shift.employees.infermieri.length > 0">
+                      <mat-icon class="staff-icon">local_hospital</mat-icon>
+                      <div class="staff-names">
+                        <span class="staff-name" *ngFor="let infermiere of shift.employees.infermieri; let last = last">
+                          {{ infermiere }}<span *ngIf="!last">, </span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- OSS -->
+                    <div class="staff-group" *ngIf="shift.employees.oss.length > 0">
+                      <mat-icon class="staff-icon">support</mat-icon>
+                      <div class="staff-names">
+                        <span class="staff-name" *ngFor="let oss of shift.employees.oss; let last = last">
+                          {{ oss }}<span *ngIf="!last">, </span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-shifts" *ngIf="day.isCurrentMonth && day.shifts.length === 0">
+              <mat-icon class="empty-icon">event_busy</mat-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <h3>Legenda Turni</h3>
+        <div class="legend-items">
+          <div class="legend-item legend-mattina">
+            <mat-icon class="mattina-icon">wb_sunny</mat-icon>
+            <div class="legend-info">
+              <div class="legend-title">Mattina</div>
+              <div class="legend-time">6:00 - 14:00</div>
+            </div>
+          </div>
+          <div class="legend-item legend-pomeriggio">
+            <mat-icon class="pomeriggio-icon">wb_twilight</mat-icon>
+            <div class="legend-info">
+              <div class="legend-title">Pomeriggio</div>
+              <div class="legend-time">14:00 - 22:00</div>
+            </div>
+          </div>
+          <div class="legend-item legend-notte">
+            <mat-icon class="notte-icon">nights_stay</mat-icon>
+            <div class="legend-info">
+              <div class="legend-title">Notte</div>
+              <div class="legend-time">22:00 - 6:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

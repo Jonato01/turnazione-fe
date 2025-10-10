@@ -4,17 +4,22 @@
   height: 100%;
 }
 
-.spacer {
-  flex: 1 1 auto;
-}
-
 .form-card {
-  margin: 20px;
+  margin-bottom: 20px;
 }
 
 .table-card {
-  margin: 20px;
   flex: 1;
+
+  mat-card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.add-button {
+  margin-left: auto;
 }
 
 .form-row {
@@ -48,24 +53,11 @@
 
 .competences-cell,
 .shifts-cell {
-  max-width: 200px;
-}
-
-.competences-cell .mat-mdc-chip,
-.shifts-cell .mat-mdc-chip {
-  margin: 2px;
-  font-size: 0.75rem;
+  mat-chip {
+    margin: 2px;
+  }
 }
 
 .actions-cell {
-  width: 100px;
-  text-align: center;
-}
-
-.actions-cell button {
-  margin: 0 4px;
-}
-
-.mat-mdc-chip {
-  margin: 2px;
+  white-space: nowrap;
 }

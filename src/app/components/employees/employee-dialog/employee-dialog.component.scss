@@ -1,0 +1,69 @@
+mat-dialog-content {
+  min-width: 600px;
+  // Rimosso max-width fisso per permettere espansione automatica
+  padding: 20px 24px;
+  // Rimosso margin-top dal content che causava problemi
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: calc(50% - 8px);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-dialog-actions {
+  padding: 16px 24px;
+  margin: 0 -24px -24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+// Migliorato posizionamento del dialog per evitare taglio del titolo
+::ng-deep .mat-mdc-dialog-container {
+  margin-top: 100px !important;
+  margin-bottom: 60px !important;
+  padding-top: 24px !important; // Aggiungo padding per il titolo
+  max-height: calc(100vh - 200px) !important; // Altezza dinamica
+  overflow-y: auto !important;
+}
+
+// Assicuro che il titolo non venga tagliato
+::ng-deep .mat-mdc-dialog-title {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+@media (max-width: 768px) {
+  mat-dialog-content {
+    min-width: auto;
+    width: 100%;
+    // Rimosso margin-top anche qui
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .half-width {
+    width: 100%;
+  }
+
+  ::ng-deep .mat-mdc-dialog-container {
+    margin-top: 80px !important;
+    margin-bottom: 40px !important;
+    padding-top: 20px !important;
+    max-height: calc(100vh - 160px) !important;
+  }
+}

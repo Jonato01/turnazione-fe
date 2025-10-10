@@ -1,0 +1,89 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Modifica Dipendente' : 'Nuovo Dipendente' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="employeeForm">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>ID Dipendente</mat-label>
+        <input matInput formControlName="employee_id" placeholder="es. MED001">
+        <mat-error *ngIf="employeeForm.get('employee_id')?.hasError('required')">
+          ID dipendente richiesto
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name">
+        <mat-error *ngIf="employeeForm.get('name')?.hasError('required')">
+          Nome richiesto
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Cognome</mat-label>
+        <input matInput formControlName="surname">
+        <mat-error *ngIf="employeeForm.get('surname')?.hasError('required')">
+          Cognome richiesto
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Ruolo</mat-label>
+        <mat-select formControlName="role">
+          <mat-option *ngFor="let role of roles" [value]="role">
+            {{ role | titlecase }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="employeeForm.get('role')?.hasError('required')">
+          Ruolo richiesto
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Ore Max Settimanali</mat-label>
+        <input matInput type="number" formControlName="max_hours_week" min="1">
+        <mat-error *ngIf="employeeForm.get('max_hours_week')?.hasError('required')">
+          Ore settimanali richieste
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Competenze</mat-label>
+        <mat-select formControlName="competences" multiple>
+          <mat-option *ngFor="let competence of competences" [value]="competence">
+            {{ competence | titlecase }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Turni Preferiti</mat-label>
+        <mat-select formControlName="preferred_shifts" multiple>
+          <mat-option *ngFor="let shift of shiftTypes" [value]="shift">
+            {{ shift | titlecase }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Note</mat-label>
+        <textarea matInput formControlName="notes" rows="3"></textarea>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Annulla</button>
+  <button mat-raised-button color="primary" (click)="onSave()" [disabled]="!employeeForm.valid">
+    {{ isEditMode ? 'Aggiorna' : 'Aggiungi' }}
+  </button>
+</mat-dialog-actions>

@@ -4,17 +4,22 @@
   height: 100%;
 }
 
-.spacer {
-  flex: 1 1 auto;
-}
-
 .form-card {
-  margin: 20px;
+  margin-bottom: 20px;
 }
 
 .table-card {
-  margin: 20px;
   flex: 1;
+
+  mat-card-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.add-button {
+  margin-left: auto;
 }
 
 .form-row {
@@ -51,39 +56,28 @@
 }
 
 .requirements-cell {
-  max-width: 200px;
-}
-
-.requirement-item {
   display: flex;
-  align-items: center;
-  margin: 2px 0;
-}
+  gap: 8px;
+  flex-wrap: wrap;
 
-.requirement-label {
-  font-size: 0.8rem;
-  margin-right: 8px;
-  min-width: 70px;
+  .requirement-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .requirement-label {
+      font-size: 0.875rem;
+      color: #666;
+    }
+  }
 }
 
 .competences-cell {
-  max-width: 200px;
-}
-
-.competences-cell .mat-mdc-chip {
-  margin: 2px;
-  font-size: 0.75rem;
+  mat-chip {
+    margin: 2px;
+  }
 }
 
 .actions-cell {
-  width: 100px;
-  text-align: center;
-}
-
-.actions-cell button {
-  margin: 0 4px;
-}
-
-.mat-mdc-chip {
-  margin: 2px;
+  white-space: nowrap;
 }

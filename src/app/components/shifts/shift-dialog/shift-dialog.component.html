@@ -1,0 +1,82 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Modifica Turno' : 'Nuovo Turno' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="shiftForm">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Data</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="date">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="shiftForm.get('date')?.hasError('required')">
+          Data richiesta
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Tipo Turno</mat-label>
+        <mat-select formControlName="shift_type">
+          <mat-option *ngFor="let type of shiftTypes" [value]="type">
+            {{ type | titlecase }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="shiftForm.get('shift_type')?.hasError('required')">
+          Tipo turno richiesto
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="third-width">
+        <mat-label>Min. Medici</mat-label>
+        <input matInput type="number" formControlName="min_medici" min="0">
+        <mat-error *ngIf="shiftForm.get('min_medici')?.hasError('required')">
+          Campo richiesto
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="third-width">
+        <mat-label>Min. Infermieri</mat-label>
+        <input matInput type="number" formControlName="min_infermieri" min="0">
+        <mat-error *ngIf="shiftForm.get('min_infermieri')?.hasError('required')">
+          Campo richiesto
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="third-width">
+        <mat-label>Min. OSS</mat-label>
+        <input matInput type="number" formControlName="min_oss" min="0">
+        <mat-error *ngIf="shiftForm.get('min_oss')?.hasError('required')">
+          Campo richiesto
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Competenze Richieste</mat-label>
+        <mat-select formControlName="required_competences" multiple>
+          <mat-option *ngFor="let competence of competences" [value]="competence">
+            {{ competence | titlecase }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Priorità</mat-label>
+        <mat-select formControlName="priority">
+          <mat-option *ngFor="let priority of priorities" [value]="priority">
+            {{ priority }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Annulla</button>
+  <button mat-raised-button color="primary" (click)="onSave()" [disabled]="!shiftForm.valid">
+    {{ isEditMode ? 'Aggiorna' : 'Aggiungi' }}
+  </button>
+</mat-dialog-actions>

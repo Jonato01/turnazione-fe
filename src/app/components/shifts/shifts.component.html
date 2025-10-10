@@ -1,97 +1,14 @@
 <div class="shifts-container">
-  <mat-toolbar color="accent">
-    <button mat-icon-button (click)="goBack()">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    <span>Gestione Turni - {{ caseName }}</span>
-    <span class="spacer"></span>
-    <button mat-raised-button color="primary" (click)="openAddForm()" *ngIf="!showForm">
-      <mat-icon>add</mat-icon>
-      Aggiungi Turno
-    </button>
-  </mat-toolbar>
-
-  <!-- Add/Edit Form -->
-  <mat-card *ngIf="showForm" class="form-card">
-    <mat-card-header>
-      <mat-card-title>
-        {{ editingIndex >= 0 ? 'Modifica Turno' : 'Nuovo Turno' }}
-      </mat-card-title>
-    </mat-card-header>
-
-    <mat-card-content>
-      <form [formGroup]="shiftForm" (ngSubmit)="saveShift()">
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="half-width">
-            <mat-label>Data</mat-label>
-            <input matInput [matDatepicker]="picker" formControlName="date">
-            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="half-width">
-            <mat-label>Tipo Turno</mat-label>
-            <mat-select formControlName="shift_type">
-              <mat-option *ngFor="let type of shiftTypes" [value]="type">
-                {{ type }}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="third-width">
-            <mat-label>Min. Medici</mat-label>
-            <input matInput type="number" formControlName="min_medici" min="0">
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="third-width">
-            <mat-label>Min. Infermieri</mat-label>
-            <input matInput type="number" formControlName="min_infermieri" min="0">
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="third-width">
-            <mat-label>Min. OSS</mat-label>
-            <input matInput type="number" formControlName="min_oss" min="0">
-          </mat-form-field>
-        </div>
-
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="half-width">
-            <mat-label>Competenze Richieste</mat-label>
-            <mat-select formControlName="required_competences" multiple>
-              <mat-option *ngFor="let competence of competences" [value]="competence">
-                {{ competence }}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="half-width">
-            <mat-label>Priorità</mat-label>
-            <mat-select formControlName="priority">
-              <mat-option *ngFor="let priority of priorities" [value]="priority">
-                {{ priority }}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-
-        <div class="form-actions">
-          <button mat-raised-button type="submit" color="primary" [disabled]="!shiftForm.valid">
-            {{ editingIndex >= 0 ? 'Aggiorna' : 'Aggiungi' }}
-          </button>
-          <button mat-button type="button" (click)="cancelForm()">
-            Annulla
-          </button>
-        </div>
-      </form>
-    </mat-card-content>
-  </mat-card>
-
   <!-- Shifts Table -->
   <mat-card class="table-card">
     <mat-card-header>
-      <mat-card-title>Lista Turni ({{ shifts.length }})</mat-card-title>
+      <mat-card-title>
+        Lista Turni ({{ shifts.length }})
+        <button mat-raised-button color="primary" (click)="openAddDialog()" class="add-button">
+          <mat-icon>add</mat-icon>
+          Aggiungi Turno
+        </button>
+      </mat-card-title>
     </mat-card-header>
 
     <mat-card-content>

@@ -1,0 +1,33 @@
+<mat-toolbar color="primary">
+  <span>Gestione Turni di Lavoro</span>
+  <span class="spacer"></span>
+  <button mat-icon-button routerLink="/calendar" matTooltip="Visualizza Calendario">
+    <mat-icon>calendar_month</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="dashboard-container">
+  <mat-tab-group [(selectedIndex)]="selectedTabIndex" animationDuration="0ms">
+    <mat-tab label="Turni">
+      <div class="tab-content">
+        <app-shifts></app-shifts>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Dipendenti">
+      <div class="tab-content">
+        <app-employees></app-employees>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Impostazioni">
+      <div class="tab-content">
+        <div class="settings-placeholder">
+          <mat-icon>settings</mat-icon>
+          <h3>Impostazioni</h3>
+          <p>Configurazione parametri generali del sistema</p>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

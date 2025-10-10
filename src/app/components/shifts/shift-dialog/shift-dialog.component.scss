@@ -1,0 +1,58 @@
+mat-dialog-content {
+  min-width: 600px;
+  max-width: 800px;
+  padding: 20px 24px;
+}
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: calc(50% - 8px);
+}
+
+.third-width {
+  width: calc(33.333% - 11px);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-dialog-actions {
+  padding: 16px 24px;
+  margin: 0 -24px -24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+  mat-dialog-content {
+::ng-deep .mat-mdc-dialog-container {
+    width: 100%;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .half-width,
+  .third-width {
+    width: 100%;
+}
+  }
+@media (max-width: 768px) {
+  mat-dialog-content {
+    min-width: auto;
+    width: 100%;
+    // Rimosso margin-top anche qui
+  }
+
+}

@@ -1,22 +1,14 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/shift-cases', pathMatch: 'full' },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
   {
-    path: 'shift-cases',
-    loadComponent: () => import('./components/shift-cases/shift-cases.component').then(m => m.ShiftCasesComponent)
+    path: 'dashboard',
+    loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
   },
   {
-    path: 'shift-cases/:caseName/employees',
-    loadComponent: () => import('./components/employees/employees.component').then(m => m.EmployeesComponent)
+    path: 'calendar',
+    loadComponent: () => import('./components/calendar/calendar.component').then(m => m.CalendarComponent)
   },
-  {
-    path: 'shift-cases/:caseName/shifts',
-    loadComponent: () => import('./components/shifts/shifts.component').then(m => m.ShiftsComponent)
-  },
-  {
-    path: 'shift-cases/:caseName/details',
-    loadComponent: () => import('./components/shift-case-details/shift-case-details.component').then(m => m.ShiftCaseDetailsComponent)
-  },
-  { path: '**', redirectTo: '/shift-cases' }
+  { path: '**', redirectTo: '/dashboard' }
 ];
